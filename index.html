@@ -380,6 +380,38 @@ footer h2.wr{animation:wr 4.6s .2s cubic-bezier(.45,.05,.35,1) both}
 :root[data-theme=dark] code{background:#2b1417;color:#f0e2da}
 /* transição suave de cores quando não há View Transitions */
 @supports not (view-transition-name:none){html.thx *{transition:background-color .5s,color .5s,border-color .5s!important}}
+/* ===== PIX do presente: QR + "Já fiz o PIX" ===== */
+.pxg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin:14px 0 6px;text-align:left}
+.pxg .qr{width:180px}
+.paid{min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.paid.dn{opacity:0;transform:scale(.92)}
+.pq{margin:0;font:600 1.15rem 'Cormorant Garamond',serif;color:var(--w)}.pq small{display:block;font:400 12px Jost,sans-serif;color:var(--i);opacity:.7;margin-top:2px}
+.paid input{padding:11px 12px}
+.btn.pay{--ms:#964f4c;display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:0;width:100%;background:var(--ms);border-color:var(--ms);color:#fff;padding:14px 16px;border-radius:2px;animation:cpl 2.2s ease-in-out infinite;transition:width .45s var(--ease),border-radius .45s var(--ease),padding .45s var(--ease),background .3s}
+.btn.pay:hover{background:#7d3f3d;border-color:#7d3f3d;color:#fff}
+.btn.pay.ld{width:52px;height:52px;padding:0;border-radius:50%;animation:none;align-self:center;pointer-events:none}
+.btn.pay.ld svg,.btn.pay.ld span{display:none}
+.btn.pay.ld:after{content:"";width:20px;height:20px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pe{margin:0;font:400 13px Jost,sans-serif;color:#b04a45;min-height:1em}
+.paid.ok{align-items:center;text-align:center}
+.okw{display:flex;flex-direction:column;align-items:center;gap:12px;animation:pop .5s var(--ease)}
+.ck{width:76px;height:76px;filter:drop-shadow(0 8px 18px rgba(112,130,56,.4))}
+.ck circle{fill:#708238;stroke:#8a9a52;stroke-width:2;transform-origin:50% 50%;animation:ckc .45s cubic-bezier(.3,1.5,.6,1) both}
+.ck path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:ckp .45s .35s var(--ease) forwards}
+@keyframes ckc{from{transform:scale(0)}}@keyframes ckp{to{stroke-dashoffset:0}}
+.okm{margin:0;font:italic 1.25rem 'Cormorant Garamond',serif;color:var(--w);animation:up .6s .55s var(--ease) both}.okm span{color:#b04a45;font-style:normal}
+.pxkw{text-align:center;margin-top:16px}.pxkw code{text-align:center}
+.pkb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pkb .btn{margin:0}
+@media(max-width:600px){.pxg{grid-template-columns:1fr;justify-items:center;text-align:center}.pxg .qr{width:min(210px,70vw)}.paid{min-height:0;width:100%}.pkb .btn{width:100%}}
+/* presente esgotado */
+.btn.so{opacity:.55;background:transparent;color:var(--i);border-color:var(--l);cursor:pointer}
+.som{position:absolute;left:8px;right:8px;top:8px;z-index:3;padding:10px 12px;background:#5a2029;color:#f6ead9;font:500 13px/1.4 Jost,sans-serif;text-align:center;border:1px solid #d3bd93;box-shadow:0 12px 26px -10px rgba(0,0,0,.55);animation:pop .35s var(--ease);transition:opacity .45s,transform .45s}
+.som:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#5a2029;border:solid #d3bd93;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
+.som.out{opacity:0;transform:translateY(-6px)}
+:root[data-theme=dark] .btn.so{color:var(--i)}
+:root[data-theme=dark] .btn.pay{background:#a65a55;border-color:#c07670}
+:root[data-theme=dark] .okm span,:root[data-theme=dark] .pe{color:#e7928b}
 </style>
 <style id="th"></style>
 </head>
@@ -412,20 +444,37 @@ function qsv(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createS
 const pk=k=>{const d=String(k||'').replace(/\D/g,'');return /^\+55\d{10,11}$/.test(String(k).trim())?`(${d.slice(2,4)}) ${d.slice(4,-4)}-${d.slice(-4)}`:k};
 const pix=v=>{const c=brc(v),q=S.qr?`<img src="${h(S.qr)}" alt="QR Code do PIX">`:(c&&window.qrcode?qsv(c):'');return `<div class="px"><div class="qr">${q||'<span>QR Code do PIX<br><small>será adicionado pelos noivos</small></span>'}</div><div><p style="margin:0;font-style:italic">Chave PIX${/^\+55/.test(S.pix||'')?' (celular)':''}</p><code>${h(pk(S.pix))||'Chave ainda não cadastrada'}</code>${S.pixn||S.pixb?`<p class="pxn">${h(S.pixn)}${S.pixn&&S.pixb?'<span aria-hidden="true"> · </span>':''}${S.pixb?`<b>${h(S.pixb)}</b>`:''}</p>`:''}${v>0&&c&&!S.qr?`<p class="pv">O QR Code já vem com o valor de <b>${mo(v)}</b>.</p>`:''}<button class="btn" data-copy="${h(S.pix)}">Copiar chave PIX</button>${c?`<button class="btn o" data-copy="${h(c)}" data-msg="Código Pix copia e cola copiado!">Pix copia e cola</button>`:''}</div></div>`};
 let lim=24,sq='',gx,so=0,av=0,io,spy;
-const cq=it=>it.q&&it.q.n>0,rest=it=>cq(it)?Math.max(it.q.n-(it.g||0),0):(it.got?0:1);
+let DG={};S.cats.forEach(c=>c.items.forEach(it=>{Object.defineProperty(it,'_k',{value:c.n+'|'+it.n,enumerable:false})}));
+const cq=it=>it.q&&it.q.n>0,dg=it=>DG[it._k]||0,rest=it=>cq(it)?Math.max(it.q.n-(it.g||0)-dg(it),0):(it.got||dg(it)>0?0:1);
 function gifts(){const e=$('#gl');if(!e)return;if(cat>=S.cats.length)cat=-1;const k=sq.trim().toLowerCase();let n=0,tot=0,all=0,H='';
 const ok=it=>(!k||it.n.toLowerCase().includes(k))&&(!av||rest(it)>0);
 S.cats.forEach((c,i)=>{const L=c.items.map((it,j)=>[it,j]).filter(([it])=>ok(it));all+=L.length;if(cat>=0&&cat!=i)return;if(so)L.sort((x,y)=>so*(x[0].p-y[0].p));let b='';
 L.forEach(([it,j])=>{tot++;if(n>=lim)return;n++;const r=rest(it),q=cq(it),pc=q?Math.round(100*(it.q.n-r)/it.q.n):0;
-b+=`<article class="gc${r?'':' got'}"><div class="gi">${it.img?`<img src="${h(it.img)}" alt="${h(it.n)}" loading="lazy" decoding="async">`:GI}${q?`<span class="pill">${it.q.n} cota${it.q.n>1?'s':''} de ${mo(it.q.v)}</span>`:''}</div><h4>${h(it.n)}</h4><p class="pr">${mo(it.p)}</p><p class="av">${q?(r?`${r} de ${it.q.n} cota${it.q.n>1?'s':''} disponíve${r>1?'is':'l'}`:'Todas as cotas já foram dadas'):(r?'Presente disponível':'Já presenteado')}</p>${q&&pc?`<div class="bar" title="${pc}% presenteado"><i style="width:${pc}%"></i></div>`:''}<button class="btn${r?' o':''}" data-g="${i}.${j}"${r?'':' disabled'}>${r?(q?'Dar cotas':'Presentear'):'Indisponível'}</button></article>`});
+b+=`<article class="gc${r?'':' got'}"><div class="gi">${it.img?`<img src="${h(it.img)}" alt="${h(it.n)}" loading="lazy" decoding="async">`:GI}${q?`<span class="pill">${it.q.n} cota${it.q.n>1?'s':''} de ${mo(it.q.v)}</span>`:''}</div><h4>${h(it.n)}</h4><p class="pr">${mo(it.p)}</p><p class="av">${q?(r?`${r} de ${it.q.n} cota${it.q.n>1?'s':''} disponíve${r>1?'is':'l'}`:'Todas as cotas já foram dadas'):(r?'Presente disponível':'Já presenteado')}</p>${q&&pc?`<div class="bar" title="${pc}% presenteado"><i style="width:${pc}%"></i></div>`:''}<button class="btn${r?' o':' so'}" ${r?`data-g="${i}.${j}"`:`data-so="${q?1:0}"`}>${r?(q?'Dar cotas':'Presentear'):'Indisponível'}</button></article>`});
 if(b)H+=`<h3 class="cn">${h(c.n)}<small>${L.length} ${L.length>1?'itens':'item'}</small></h3><div class="gg">${b}</div>`});
 const cnt=i=>S.cats[i].items.filter(ok).length;
 $('#gt').innerHTML=`<div class="tabs" role="tablist" aria-label="Categorias de presentes"><button role="tab" aria-selected="${cat<0}" class="${cat<0?'on':''}" data-c="-1">Todos<small>${all}</small></button>${S.cats.map((c,i)=>`<button role="tab" aria-selected="${cat==i}" class="${cat==i?'on':''}" data-c="${i}">${h(c.n)}<small>${cnt(i)}</small></button>`).join('')}</div>`;
 e.innerHTML=`<p class="gcnt">${tot?`Mostrando ${n} de ${tot} presente${tot>1?'s':''}`:''}</p>${H||'<p style="margin-top:30px"><i>Nenhum presente encontrado.</i></p>'}${tot>n?`<button class="btn o more" data-more>Ver mais presentes (${tot-n})</button>`:''}`;
 const t=$('#gt .on');if(t){const c=t.parentElement;c.scrollLeft=t.offsetLeft-(c.clientWidth-t.offsetWidth)/2}rv(e)}
-function gupd(){const{it,k}=gx;$('#qn')&&($('#qn').textContent=k);$('#qt')&&($('#qt').textContent=mo(k*it.q.v));$('#pxm')&&($('#pxm').innerHTML=pix(cq(it)?k*it.q.v:it.p));0}
-function gm(c,it){gx={c,it,k:1};const q=cq(it),r=rest(it);let n=0;const st=t=>`<p style="margin-top:20px"><b>${++n}.</b> ${t}</p>`;
-mod(`${it.img?`<img class="gmi" src="${h(it.img)}" alt="">`:''}<h3>${h(it.n)}</h3><p style="font-style:italic;margin:0">${h(c.n)} – ${mo(it.p)}</p>${OR}${q?st(`Quantas cotas de <b>${mo(it.q.v)}</b> você quer dar? <small>(${r} disponíve${r>1?'is':'l'})</small>`)+`<div class="stp"><button data-st="-1" aria-label="Menos uma cota">−</button><b id="qn">1</b><button data-st="1" aria-label="Mais uma cota">+</button></div><p class="tot">Total: <b id="qt">${mo(it.q.v)}</b></p>`:''}${st('Faça o PIX pelo QR Code, pelo copia e cola ou digitando a chave:')}<div id="pxm">${pix(q?it.q.v:it.p)}</div><p class="ty">Obrigado pelo carinho! 💛</p>`)}
+const pqr=v=>{const c=brc(v);return S.qr?`<img src="${h(S.qr)}" alt="QR Code do PIX">`:(c&&window.qrcode?qsv(c):'<span>QR Code do PIX</span>')};
+const pky=v=>{const c=brc(v);return `<p style="margin:0;font-style:italic">Chave PIX${/^\+55/.test(S.pix||'')?' (celular)':''}</p><code>${h(pk(S.pix))||'Chave ainda não cadastrada'}</code>${S.pixn||S.pixb?`<p class="pxn">${h(S.pixn)}${S.pixn&&S.pixb?'<span aria-hidden="true"> · </span>':''}${S.pixb?`<b>${h(S.pixb)}</b>`:''}</p>`:''}${v>0&&c&&!S.qr?`<p class="pv">O QR Code já vem com o valor de <b>${mo(v)}</b>.</p>`:''}<div class="pkb"><button class="btn" data-copy="${h(S.pix)}">Copiar chave PIX</button>${c?`<button class="btn o" data-copy="${h(c)}" data-msg="Código Pix copia e cola copiado!">Pix copia e cola</button>`:''}</div>`};
+const gval=()=>{const{it,k}=gx;return cq(it)?k*it.q.v:it.p};
+function gupd(){const{it,k}=gx;$('#qn')&&($('#qn').textContent=k);$('#qt')&&($('#qt').textContent=mo(k*it.q.v));$('#pxq')&&($('#pxq').innerHTML=pqr(gval()));$('#pxk')&&($('#pxk').innerHTML=pky(gval()))}
+function gav(){if(!gx)return;const r=rest(gx.it);$('#gav')&&($('#gav').textContent=`(${r} disponíve${r>1?'is':'l'})`);if(!gx.done&&gx.k>r&&r>0){gx.k=r;gupd()}}
+function gm(c,it){gx={c,it,k:1,done:0};const q=cq(it),r=rest(it);let n=0,nm='';try{nm=localStorage.getItem('kk-nome')||''}catch(e){}const st=t=>`<p style="margin-top:20px"><b>${++n}.</b> ${t}</p>`;
+mod(`${it.img?`<img class="gmi" src="${h(it.img)}" alt="">`:''}<h3>${h(it.n)}</h3><p style="font-style:italic;margin:0">${h(c.n)} – ${mo(it.p)}</p>${OR}${q?st(`Quantas cotas de <b>${mo(it.q.v)}</b> você quer dar? <small id="gav">(${r} disponíve${r>1?'is':'l'})</small>`)+`<div class="stp"><button data-st="-1" aria-label="Menos uma cota">−</button><b id="qn">1</b><button data-st="1" aria-label="Mais uma cota">+</button></div><p class="tot">Total: <b id="qt">${mo(it.q.v)}</b></p>`:''}${st('Faça o PIX pelo QR Code, pelo copia e cola ou digitando a chave:')}
+<div class="pxg"><div class="qr" id="pxq">${pqr(q?it.q.v:it.p)}</div><div class="paid" id="paid"><p class="pq">Já fez o PIX?<small>Registre aqui para atualizarmos a lista</small></p><input id="pn" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome" maxlength="80" value="${h(nm)}"><button class="btn pay" data-pay><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Já fiz o PIX</span></button><p class="pe" id="pe" role="status" aria-live="polite"></p></div></div><div class="pxkw" id="pxk">${pky(q?it.q.v:it.p)}</div>`)}
+async function pay(btn){const{c,it,k}=gx,q=cq(it),nome=($('#pn')?.value||'').trim(),pe=$('#pe');if(gx.done||btn.classList.contains('ld'))return;
+if(nome.length<2){pe.textContent='Digite o seu nome para registrarmos o presente.';$('#pn').focus();return}
+if(!S.gapi){pe.textContent='O registro de presentes ainda não está disponível. Tente mais tarde.';return}
+if(rest(it)<(q?k:1)){pe.textContent='Este presente já completou as cotas, escolha outro para presentear os noivos!';return}
+try{localStorage.setItem('kk-nome',nome)}catch(e){}pe.textContent='';btn.classList.add('ld');btn.setAttribute('aria-busy','true');
+let d=null;try{const r=await fetch(S.gapi,{method:'POST',body:JSON.stringify({nome,presente:it.n,categoria:c.n,cotas:q?k:1,valor:gval(),limite:q?it.q.n-(it.g||0):1})});d=await r.json()}catch(e){}
+if(d&&d.dadas){DG=d.dadas;gifts()}
+if(!d||!d.ok){btn.classList.remove('ld');btn.removeAttribute('aria-busy');pe.textContent=d&&d.erro=='esgotado'?'Ops! As cotas deste presente acabaram de esgotar. Escolha outro presente, por favor.':'Não conseguimos registrar agora. Verifique sua internet e toque de novo.';gav();return}
+gx.done=1;document.querySelectorAll('.mod .stp button').forEach(b=>b.disabled=true);
+const p=$('#paid');p.classList.add('dn');setTimeout(()=>{p.innerHTML=`<div class="okw"><svg class="ck" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33.5l9 9 17-19"/></svg><p class="okm">Obrigado por contribuir conosco <span aria-hidden="true">❤</span></p></div>`;p.classList.remove('dn');p.classList.add('ok')},420);gav()}
+
 function lb(i){const n=S.gal.length;if(!n)return;li=(i+n)%n;const o=document.querySelector('.mod .lb');if(o){const im=o.querySelector('img');im.src=S.gal[li];im.alt=`Foto ${li+1} de ${n}`;im.style.animation='none';im.offsetWidth;im.style.animation='';o.querySelector('.lbc').textContent=`${li+1} / ${n}`;o.querySelector('.lp').dataset.lp=li-1;o.querySelector('.ln').dataset.lp=li+1;return}
 mod(`<img src="${h(S.gal[li])}" alt="Foto ${li+1} de ${n}">${n>1?`<button class="x lp" data-lp="${li-1}" aria-label="Foto anterior">‹</button><button class="x ln" data-lp="${li+1}" aria-label="Próxima foto">›</button><span class="lbc">${li+1} / ${n}</span>`:''}`,'lb');
 const b=document.querySelector('.mod .lb');let sx=0;b.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});b.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>45)lb(li+(d<0?1:-1))},{passive:true})}
@@ -484,8 +533,8 @@ async function rs(f){try{if(f.size<1.6e6)return f;const b=await createImageBitma
 function up(){return new Promise(r=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.onchange=async()=>{const o=[];for(const f of i.files){try{o.push(AS?(await AS.upload(await rs(f))).url:prompt('Cole o link da imagem'))}catch(e){toast('Falha ao enviar a foto')}}r(o.filter(Boolean))};i.click()})}
 async function save(){if(!A)return toast('Publicação indisponível aqui');const d=document.documentElement.cloneNode(true);['#app','#adm','#ov'].forEach(s=>d.querySelector(s).innerHTML='');d.querySelector('#adm').className='';d.classList.remove('js');d.querySelector('body').classList.remove('lk');d.querySelectorAll('style').forEach(x=>{if(/^artifact-sync/.test(x.textContent))x.remove()});d.querySelector('#st').textContent=JSON.stringify(S).replace(/</g,'\\u003c');toast('Publicando…');try{await A.publish('<!DOCTYPE html>\n'+d.outerHTML)}catch(e){toast('Não foi possível publicar: '+(e.code||e.message||'erro'))}}
 document.onclick=e=>{const t=e.target;if(t.matches('[data-x]'))return t.closest('.mod').remove();const al=t.closest('a[href^="#"]');if(al){const g=document.querySelector(al.getAttribute('href'));if(g){e.preventDefault();mn(false);g.scrollIntoView({behavior:'smooth'});return}}if(t.closest('[data-mn]'))return mn(!$('#nv').classList.contains('mo'));if(t.closest('[data-tt]'))return scrollTo({top:0,behavior:'smooth'});if(t.closest('[data-thm]'))return thm(t.closest('[data-thm]'));const b=t.closest('button,[data-lb]');if(!b)return;const d=b.dataset;
-if(d.c!=null){cat=+d.c;lim=24;gifts();const t=$('#gt');t&&t.getBoundingClientRect().top<=parseFloat(getComputedStyle(t).top)+2&&$('#gl').scrollIntoView({behavior:'smooth'})}else if(d.more!=null){lim+=24;gifts()}else if(d.st){gx.k=Math.min(Math.max(gx.k+ +d.st,1),rest(gx.it));gupd()}else if(d.g){const[i,j]=d.g.split('.');gm(S.cats[i],S.cats[i].items[j])}else if(d.lb!=null){if(!moved)lb(+d.lb)}else if(d.lp!=null)lb(+d.lp);else if(d.sc){const g=$('#ga');g&&g.scrollBy({left:d.sc*g.clientWidth*.8,behavior:'smooth'})}else if(d.mv){const[a,k]=d.mv.split('.'),i=+a,j=i+ +k;if(j>=0&&j<S.gal.length){[S.gal[i],S.gal[j]]=[S.gal[j],S.gal[i]];ch()}}
-else if(d.copy!=null)cp(d.copy,d.msg);else if(d.up)up().then(u=>{if(u[0]){set(d.up,u[0]);ch()}});else if(d.ag!=null)up().then(u=>{S.gal.push(...u);ch()});else if(d.clr){set(d.clr,d.clr=='col'?{}:'');ch()}
+if(d.c!=null){cat=+d.c;lim=24;gifts();const t=$('#gt');t&&t.getBoundingClientRect().top<=parseFloat(getComputedStyle(t).top)+2&&$('#gl').scrollIntoView({behavior:'smooth'})}else if(d.more!=null){lim+=24;gifts()}else if(d.st){if(gx.done)return;gx.k=Math.min(Math.max(gx.k+ +d.st,1),rest(gx.it));gupd()}else if(d.g){const[i,j]=d.g.split('.');gm(S.cats[i],S.cats[i].items[j])}else if(d.lb!=null){if(!moved)lb(+d.lb)}else if(d.lp!=null)lb(+d.lp);else if(d.sc){const g=$('#ga');g&&g.scrollBy({left:d.sc*g.clientWidth*.8,behavior:'smooth'})}else if(d.mv){const[a,k]=d.mv.split('.'),i=+a,j=i+ +k;if(j>=0&&j<S.gal.length){[S.gal[i],S.gal[j]]=[S.gal[j],S.gal[i]];ch()}}
+else if(d.copy!=null)cp(d.copy,d.msg);else if(d.pay!=null)pay(b);else if(d.so!=null){const g=b.closest('.gc');g.querySelector('.som')?.remove();g.insertAdjacentHTML('afterbegin',`<div class="som" role="status">${d.so=='1'?'Este presente já completou as cotas, escolha outro para presentear os noivos!':'Este presente já foi dado, escolha outro para presentear os noivos!'}</div>`);const m=g.querySelector('.som');setTimeout(()=>m.classList.add('out'),3800);setTimeout(()=>m.remove(),4300)}else if(d.up)up().then(u=>{if(u[0]){set(d.up,u[0]);ch()}});else if(d.ag!=null)up().then(u=>{S.gal.push(...u);ch()});else if(d.clr){set(d.clr,d.clr=='col'?{}:'');ch()}
 else if(d.del){const k=d.del.split('.'),i=+k.pop();get(k.join('.')).splice(i,1);ch()}else if(d.add){get(d.add).push(d.add=='cats'?{n:'Nova categoria',items:[]}:d.add=='inf'?{t:'Título',d:'Texto'}:{n:'Novo presente',p:100});ch()}
 else if(d.sv!=null)save();else if(d.tog!=null)$('#adm').classList.toggle('open');};
 document.oninput=e=>{const t=e.target,p=t.dataset.p;if(t.dataset.s!=null){sq=t.value;lim=24;gifts();return}if(t.dataset.so!=null){so=+t.value;lim=24;gifts();return}if(t.dataset.av!=null){av=t.checked?1:0;lim=24;gifts();return}if(!p)return;set(p,t.type=='checkbox'?t.checked:t.type=='number'?+t.value:t.value);clearTimeout(T);T=setTimeout(render,300)};
@@ -495,7 +544,7 @@ function thm(btn){const n=document.documentElement.dataset.theme=='dark'?'light'
 if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));const tr=document.startViewTransition(ap);tr.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}else ap()}
 (()=>{let t='dark';try{t=localStorage.getItem('kk-tema')||'dark'}catch(e){}document.documentElement.dataset.theme=t=='light'?'light':'dark';if(!document.querySelector('meta[name=theme-color]')){const m=document.createElement('meta');m.name='theme-color';document.head.append(m)}})();
 try{history.scrollRestoration='manual'}catch(e){}try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-render();thu();scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
+render();thu();scrollTo(0,0);if(S.gapi)fetch(S.gapi).then(r=>r.json()).then(d=>{if(d&&d.dadas){DG=d.dadas;gifts();gav()}}).catch(()=>{});addEventListener('load',()=>scrollTo(0,0));
 
 </script>
 
